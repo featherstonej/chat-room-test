@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import './App.css'
 import Header from './components/header/header'
 import Body from './components/body/body'
+import About from './components/about/about'
+import Contact from './components/contact/contact'
+import Help from './components/help/help'
+import AuthPage from './components/auth/auth-page'
 import { useAuth } from './auth/AuthContext'
 
 // function App() {
@@ -24,12 +28,17 @@ import { useAuth } from './auth/AuthContext'
 
 function App() {
   const { authenticated, loading } = useAuth()
-  const [showAuth, setShowAuth] = useState(false)
   if (loading) return <div className="app-loading">Loading...</div>
   return (
     <>
-      <Header onLogin={() => setShowAuth(true)} onLogout={() => setShowAuth(false)} />
-      <Body showAuth={showAuth && !authenticated} />
+      <Header />
+      <Routes>
+        <Route path="/" element={<Body />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/login" element={authenticated ? <Navigate to="/" replace /> : <AuthPage />} />
+      </Routes>
     </>
   )
 }

@@ -13,6 +13,10 @@ export default function RegisterForm() {
     async function handleSubmit(e) {
         e.preventDefault()
         setError('')
+        if (password !== confirmPass) {
+            setError('Passwords do not match')
+            return
+        }
         setSubmitting(true)
         try {
             await register(userName.trim(), password)
@@ -29,12 +33,15 @@ export default function RegisterForm() {
             <input id="username" autoComplete="username" autoFocus required
                 value={userName} onChange={(e) => setUserName(e.target.value)} />
             <label htmlFor="password">Password</label>
-            <PasswordInput id="password" autoComplete="current-password"
+            <PasswordInput id="password" autoComplete="new-password"
                 value={password} onChange={setPassword} />
+            <label htmlFor="confirm-password">Confirm password</label>
+            <PasswordInput id="confirm-password" autoComplete="new-password"
+                value={confirmPass} onChange={setConfirmPassword} />
             {error && <div className="auth-error" role="alert">{error}</div>}
             <button className="auth-submit" type="submit"
-                disabled={submitting || !userName || !password}>
-                {submitting ? 'Signing in…' : 'Sign in'}
+                disabled={submitting || !userName || !password || !confirmPass}>
+                {submitting ? 'Registering…' : 'Register'}
             </button>
         </form>
     )

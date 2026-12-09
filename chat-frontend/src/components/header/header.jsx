@@ -1,11 +1,11 @@
 import './header.css'
 import MainMenu from '../menu/main-menu'
 
-const Header = ({ onLogin, onLogout }) => {
+const Header = () => {
   return (
     <header className="header">
       <h1>Chat Room</h1>
-      <MainMenu onLogin={onLogin} onLogout={onLogout} />
+      <MainMenu />
     </header>
   )
 }
